@@ -117,7 +117,7 @@
             z-index: 1001;
         }
 
-        /* --- Hero Section with Profile Picture --- */
+        /* --- Hero Section --- */
         .hero {
             min-height: 90vh;
             display: flex;
@@ -156,20 +156,26 @@
             height: auto;
             aspect-ratio: 4/5;
             object-fit: cover;
-            /* Filter removed to display full native color */
             display: block;
             transition: all 0.6s cubic-bezier(0.19, 1, 0.22, 1);
         }
 
-        .hero-image-wrapper:hover .profile-img {
-            /* Transform is enough for a hover effect */
-            transform: scale(1.02);
-        }
+        .hero-image-wrapper:hover .profile-img { transform: scale(1.02); }
 
         /* --- Content Layout --- */
         .container { max-width: 1200px; margin: 0 auto; padding: 0 6%; }
         .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
 
+        .section-header { 
+            padding: 100px 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            border-bottom: 1px solid var(--glass-border);
+            margin-bottom: 40px;
+        }
+
+        /* --- Standard Glass Card --- */
         .glass-card {
             background: var(--glass-bg);
             backdrop-filter: blur(15px);
@@ -186,20 +192,48 @@
             background: rgba(128, 128, 128, 0.05);
         }
 
-        .section-header { 
-            padding: 100px 0 40px;
+        /* --- New Project Card with Image --- */
+        .project-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 4px;
+            transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+            overflow: hidden; 
             display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            border-color: var(--text-main);
+            transform: translateY(-8px);
+            background: rgba(128, 128, 128, 0.05);
+        }
+
+        .project-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
             border-bottom: 1px solid var(--glass-border);
-            margin-bottom: 40px;
+            filter: grayscale(100%);
+            transition: filter 0.5s ease;
+        }
+
+        .project-card:hover .project-img { filter: grayscale(0%); }
+
+        .project-content {
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
         }
 
         /* --- Socials Styling --- */
         .social-row {
             display: flex;
             justify-content: center;
-            gap: 20px;
+            gap: 25px;
             margin: 40px 0;
             flex-wrap: wrap;
         }
@@ -210,8 +244,8 @@
             background: var(--glass-bg);
             backdrop-filter: blur(10px);
             border: 1px solid var(--glass-border);
-            width: 60px;
-            height: 60px;
+            width: 65px;
+            height: 65px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -232,7 +266,7 @@
         .show { opacity: 1; transform: translateY(0); }
 
         footer {
-            padding: 60px 6%;
+            padding: 80px 6%;
             text-align: center;
             border-top: 1px solid var(--glass-border);
             margin-top: 50px;
@@ -244,45 +278,22 @@
 
         /* --- Mobile Layout Adjustments --- */
         @media (max-width: 900px) {
-            .hero-container { 
-                flex-direction: column-reverse; 
-                text-align: center; 
-                padding-top: 60px; 
-                gap: 40px;
-            }
+            .hero-container { flex-direction: column-reverse; text-align: center; padding-top: 60px; gap: 40px; }
             .hero-text { display: flex; flex-direction: column; align-items: center; }
             .hero-text p { margin-bottom: 30px; font-size: 1rem; }
             .hero-image-wrapper { width: 85%; max-width: 350px; }
-            
             .section-header { flex-direction: column; align-items: flex-start; gap: 10px; }
         }
 
         @media (max-width: 768px) {
             .menu-icon { display: block; }
-            
-            /* Fullscreen Mobile Menu */
             .nav-links {
-                position: fixed;
-                top: 0;
-                right: -100%;
-                width: 100%;
-                height: 100vh;
-                background: var(--bg-main);
-                flex-direction: column;
-                justify-content: center;
-                align-items: center;
-                gap: 50px;
-                transition: right 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+                position: fixed; top: 0; right: -100%; width: 100%; height: 100vh;
+                background: var(--bg-main); flex-direction: column; justify-content: center;
+                align-items: center; gap: 50px; transition: right 0.4s cubic-bezier(0.19, 1, 0.22, 1);
             }
-
             .nav-links.active { right: 0; }
-            
-            .nav-links a { 
-                font-size: 1.5rem; 
-                opacity: 1; 
-                letter-spacing: 4px; 
-            }
-
+            .nav-links a { font-size: 1.5rem; opacity: 1; letter-spacing: 4px; }
             .glass-card { padding: 30px; }
         }
     </style>
@@ -298,7 +309,8 @@
     <nav>
         <div class="logo">CA.DEV</div>
         <ul class="nav-links" id="navMenu">
-            <li><a href="#projects">Works</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Work</a></li>
             <li><a href="#skills">Skills</a></li>
             <li><a href="#contact">Contact</a></li>
         </ul>
@@ -314,7 +326,7 @@
                     <span>Application Developer</span>
                     <h1>CHRISTIAN<br>ABRANTES</h1>
                     <p>Building high-performance applications with a commitment to minimalist design and scalable engineering.</p>
-                    <a href="#projects" style="color: var(--text-main); font-weight: 800; text-transform: uppercase; letter-spacing: 2px; text-decoration: none; font-size: 0.8rem; border-bottom: 2px solid var(--text-main); padding-bottom: 5px;">View Projects</a>
+                    <a href="#about" style="color: var(--text-main); font-weight: 800; text-transform: uppercase; letter-spacing: 2px; text-decoration: none; font-size: 0.8rem; border-bottom: 2px solid var(--text-main); padding-bottom: 5px;">More About Me</a>
                 </div>
                 
                 <div class="hero-image-wrapper">
@@ -323,24 +335,51 @@
             </div>
         </section>
 
+        <section id="about" class="container">
+            <div class="section-header hidden">
+                <h2 style="font-weight: 900; letter-spacing: -1px; font-size: clamp(2rem, 5vw, 2.5rem);">ABOUT ME</h2>
+            </div>
+            <div class="glass-card hidden">
+                <p style="font-size: 1.1rem; margin-bottom: 20px;">
+                    Hi, I'm Christian. I am an aspiring application and web developer currently pursuing my studies at <strong>Quezon City University</strong>. My academic background blends rigorous technical coursework with hands-on problem-solving, allowing me to build systems that are not just functional, but genuinely user-centric.
+                </p>
+                <p style="font-size: 1.1rem; color: var(--text-muted);">
+                    Beyond my university studies, I balance my technical goals with creative hobbies, exploring new technologies, and maintaining a gratitude journal to stay grounded. My ultimate career objective is to engineer scalable, high-impact software solutions that make a meaningful difference for users and businesses alike.
+                </p>
+            </div>
+        </section>
+
         <section id="projects" class="container">
             <div class="section-header hidden">
                 <h2 style="font-weight: 900; letter-spacing: -1px; font-size: clamp(2rem, 5vw, 2.5rem);">PROJECTS</h2>
-                <p style="color: var(--text-muted); font-size: 0.8rem; letter-spacing: 2px;">2025/26</p>
+                <p style="color: var(--text-muted); font-size: 0.8rem; letter-spacing: 2px;">WORK SAMPLES</p>
             </div>
             <div class="grid">
-                <div class="glass-card hidden">
-                    <h3 style="margin-bottom: 15px;">Employee CMS</h3>
-                    <p>ASP.NET Core management system with secure SQL integration and real-time data handling.</p>
+                
+                <div class="project-card hidden">
+                    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=600&q=80" alt="Employee CMS" class="project-img">
+                    <div class="project-content">
+                        <h3 style="margin-bottom: 10px;">Employee CMS</h3>
+                        <p style="color: var(--text-muted);">ASP.NET Core management system with secure SQL integration and real-time data handling.</p>
+                    </div>
                 </div>
-                <div class="glass-card hidden">
-                    <h3 style="margin-bottom: 15px;">React Portal</h3>
-                    <p>Interactive educational dashboard focused on social science data visualization and UX.</p>
+
+                <div class="project-card hidden">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80" alt="React Portal" class="project-img">
+                    <div class="project-content">
+                        <h3 style="margin-bottom: 10px;">React Portal</h3>
+                        <p style="color: var(--text-muted);">Interactive educational dashboard focused on social science data visualization and UX.</p>
+                    </div>
                 </div>
-                <div class="glass-card hidden">
-                    <h3 style="margin-bottom: 15px;">GWA System</h3>
-                    <p>Precise academic calculation engine developed in C# for high-stakes grade weighting.</p>
+
+                <div class="project-card hidden">
+                    <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80" alt="GWA System" class="project-img">
+                    <div class="project-content">
+                        <h3 style="margin-bottom: 10px;">GWA System</h3>
+                        <p style="color: var(--text-muted);">Precise academic calculation engine developed in C# for high-stakes grade weighting.</p>
+                    </div>
                 </div>
+
             </div>
         </section>
 
@@ -349,38 +388,38 @@
                 <h2 style="font-weight: 900; letter-spacing: -1px; font-size: clamp(2rem, 5vw, 2.5rem);">SKILLS</h2>
             </div>
             <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));">
-                <div class="glass-card hidden" style="padding: 25px; text-align: center;"><b>REACT</b></div>
-                <div class="glass-card hidden" style="padding: 25px; text-align: center;"><b>ASP.NET</b></div>
-                <div class="glass-card hidden" style="padding: 25px; text-align: center;"><b>SQL</b></div>
-                <div class="glass-card hidden" style="padding: 25px; text-align: center;"><b>C#</b></div>
+                <div class="glass-card hidden" style="padding: 30px; text-align: center;"><b>REACT</b></div>
+                <div class="glass-card hidden" style="padding: 30px; text-align: center;"><b>ASP.NET</b></div>
+                <div class="glass-card hidden" style="padding: 30px; text-align: center;"><b>SQL</b></div>
+                <div class="glass-card hidden" style="padding: 30px; text-align: center;"><b>C#</b></div>
             </div>
         </section>
 
-        <section id="contact" class="container" style="padding: 100px 0; text-align: center;">
+        <section id="contact" class="container" style="padding: 150px 0; text-align: center;">
             <div class="hidden">
                 <h2 style="font-size: clamp(2rem, 8vw, 5rem); font-weight: 900; letter-spacing: -3px; margin-bottom: 20px;">CONTACT ME</h2>
                 
                 <div class="social-row">
-                    <a href="https://facebook.com/yourprofile" target="_blank" class="social-link" aria-label="Facebook">
+                    <a href="https://www.facebook.com/christian.abrantes.566/" target="_blank" class="social-link" aria-label="Facebook">
                         <i class="fa-brands fa-facebook-f"></i>
                     </a>
-                    <a href="https://instagram.com/yourprofile" target="_blank" class="social-link" aria-label="Instagram">
+                    <a href="https://www.instagram.com/chaaaan_0.0/" target="_blank" class="social-link" aria-label="Instagram">
                         <i class="fa-brands fa-instagram"></i>
                     </a>
-                    <a href="https://x.com/yourprofile" target="_blank" class="social-link" aria-label="X">
+                    <a href="https://x.com/noriyagami_" target="_blank" class="social-link" aria-label="X">
                         <i class="fa-brands fa-x-twitter"></i>
                     </a>
                 </div>
 
                 <p style="font-size: 0.8rem; letter-spacing: 3px; color: var(--text-muted); text-transform: uppercase;">
-                    or email: <a href="mailto:christian@example.com" style="color: var(--text-main); text-decoration: none; font-weight: 900;">christianabrantes13@gmail.com</a>
+                    or email: <a href="mailto:christianabrantes13@gmail.com" style="color: var(--text-main); text-decoration: none; font-weight: 900;">christianabrantes13@gmail.com</a>
                 </p>
             </div>
         </section>
     </main>
 
     <footer>
-        &copy; 2026 Christian Abrantes. Minimalist engineering for the modern web.
+        &copy; 2026 Christian Abrantes.
     </footer>
 
     <script>
